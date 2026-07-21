@@ -50,7 +50,7 @@ flowchart LR
     Ranker -->|ranked results| Evaluator
     Baseline[Naive First-K Baseline] --> Evaluator
     Tests[Automated pytest Suite] -->|unit, edge-case,<br/>behavioral and regression checks| Evaluator
-    Evaluator --> Metrics[Precision@K, confidence validity,<br/>diversity, coverage, baseline lift]
+    Evaluator --> Metrics["Precision@K, confidence validity,<br/>diversity, coverage, baseline lift"]
     Metrics -->|review results and adjust<br/>weights or labels| Human
 
     classDef human fill:#fff3cd,stroke:#9a6700,color:#3d2b00;
@@ -62,7 +62,7 @@ flowchart LR
 ```
 
 The standalone Mermaid source is available at
-[`diagrams/system-diagram.mmd`](diagrams/architecture.mmd).
+[`diagrams/architecture.mmd`](diagrams/architecture.mmd).
 
 ## Project Organization
 
@@ -71,7 +71,7 @@ The standalone Mermaid source is available at
 ├── data/
 │   └── songs.csv                 # Demonstration catalog of 18 songs
 ├── diagrams/
-│   └── system-diagram.mmd        # Mermaid architecture diagram
+│   └── architecture.mmd          # Mermaid architecture diagram
 ├── src/
 │   ├── recommender.py            # Loading, scoring, ranking, confidence
 │   ├── evaluation.py             # Scenarios, metrics, and reliability checks
