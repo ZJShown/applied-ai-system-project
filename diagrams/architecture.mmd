@@ -1,0 +1,23 @@
+flowchart LR
+    User([User]) -->|taste profile| Input[Profile Input]
+    Catalog[(songs.csv)] --> Loader[Catalog Loader / Retriever]
+    Input --> Ranker[Explainable Recommender]
+    Loader --> Ranker
+    Ranker -->|feature matching and ranking| Confidence[Confidence + Explanation]
+    Confidence --> Output([Top-K Recommendations])
+    Output --> User
+
+    Human([Human Reviewer]) -->|defines relevance labels<br/>and expected results| Scenarios[Evaluation Scenarios]
+    Scenarios --> Evaluator[Reliability Evaluator / Tester]
+    Ranker -->|ranked results| Evaluator
+    Baseline[Naive First-K Baseline] --> Evaluator
+    Tests[Automated pytest Suite] -->|unit, edge-case,<br/>behavioral and regression checks| Evaluator
+    Evaluator --> Metrics[Precision@K, confidence validity,<br/>diversity, coverage, baseline lift]
+    Metrics -->|review results and adjust<br/>weights or labels| Human
+
+    classDef human fill:#fff3cd,stroke:#9a6700,color:#3d2b00;
+    classDef data fill:#e8f1ff,stroke:#3568a8,color:#102a43;
+    classDef test fill:#f3e8ff,stroke:#7c3aed,color:#2e1065;
+    class User,Human human;
+    class Catalog,Input,Output data;
+    class Scenarios,Evaluator,Baseline,Tests,Metrics test;
